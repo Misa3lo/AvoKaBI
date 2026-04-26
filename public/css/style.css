@@ -1,0 +1,664 @@
+/* PALETA DE COLORES AGUACATE HASS */
+:root {
+    --color-primary: #38761d;    /* Verde Oscuro (Cáscara/Tierra) */
+    --color-secondary: #6aa84f;  /* Verde Medio (Pulpa/Follaje) */
+    --color-accent: #78a309;     /* Verde Lima (Detalles) */
+    --color-background: #f0f4f0; /* Fondo Grisáceo-Verdoso */
+    --color-text: #333333;
+    --color-white: #ffffff;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    --color-success: #28a745;
+    --color-error: #dc3545;
+}
+
+/* -------------------------------------- */
+/* ESTRUCTURA GENERAL (GRID) */
+/* -------------------------------------- */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    overflow: hidden; /* Evita scroll doble con el contenedor */
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 240px 1fr; /* Sidebar un poco más ancho */
+    grid-template-rows: 60px 1fr;    /* Altura fija del Header */
+    height: 100vh;
+}
+
+/* -------------------------------------- */
+/* HEADER */
+/* -------------------------------------- */
+.app-header {
+    grid-column: 1 / 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    background-color: var(--color-white);
+    box-shadow: 0 2px 10px var(--color-shadow);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* -------------------------------------- */
+/* SIDEBAR */
+/* -------------------------------------- */
+.app-sidebar {
+    grid-column: 1 / 2;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding-top: 10px;
+    overflow-y: auto;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-item a {
+    display: flex;
+    align-items: center;
+    padding: 14px 25px;
+    color: #e0e0e0;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.menu-item a:hover {
+    background-color: var(--color-secondary);
+    color: white;
+    padding-left: 30px;
+}
+
+.menu-item i {
+    width: 25px;
+    font-size: 1.1rem;
+}
+
+.menu-divider {
+    color: rgba(255, 255, 255, 0.4);
+    padding: 20px 25px 5px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* -------------------------------------- */
+/* CONTENIDO PRINCIPAL */
+/* -------------------------------------- */
+.app-content {
+    grid-column: 2 / 3;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.app-content h1 {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    margin-bottom: 25px;
+}
+
+/* -------------------------------------- */
+/* ESTILOS PARA TABLAS (Sincronizado con HTML) */
+/* -------------------------------------- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-white);
+    border-radius: 10px;
+    overflow: hidden; /* Para que el radio se aplique al thead */
+    box-shadow: 0 4px 15px var(--color-shadow);
+}
+
+.data-table thead {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+}
+
+.data-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.data-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f9fff9;
+}
+
+/* Estilo para inputs dentro de tablas */
+.data-table input {
+    width: 80px;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* BOTONES Y ALERTAS */
+.btn {
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.success-alert {
+    background-color: #d4edda;
+    color: var(--color-success);
+    border-left: 5px solid var(--color-success);
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+/* --- ESTILOS ESPECÍFICOS PARA LOGIN --- */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    margin: 0;
+}
+
+.login-container {
+    background-color: var(--color-white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px var(--color-shadow);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-container .logo {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.login-container h1 {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.btn-login {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+/* Ajuste para los iconos dentro de los labels del login */
+.login-container .form-group {
+    text-align: left;
+}
+
+.login-container .form-group label i {
+    margin-right: 8px;
+    color: var(--color-secondary);
+}
+
+/* --- ESTILO PARA CAJAS DE TEXTO Y SELECCIÓN --- */
+
+/* Contenedor del grupo para dar espacio */
+.form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo de la etiqueta (Label) */
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary); /* Verde oscuro */
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+/* La caja de texto per se */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    border: 2px solid #e0e6e0; /* Gris con un toque verdoso */
+    border-radius: 8px;
+    background-color: #fafdfa;
+    color: var(--color-text);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box; /* Evita que el padding ensanche el input */
+}
+
+/* EFECTO AL HACER CLIC (FOCUS) */
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-secondary); /* Verde follaje */
+    background-color: var(--color-white);
+    box-shadow: 0 0 0 4px rgba(106, 168, 79, 0.15); /* Resplandor suave verde */
+    transform: translateY(-1px); /* Pequeño levante visual */
+}
+
+/* Estilo para el Placeholder (el texto de fondo) */
+.form-group input::placeholder {
+    color: #a0aaa0;
+    font-size: 0.9rem;
+}
+
+/* Estado de Error (para validaciones) */
+.form-group input.is-invalid {
+    border-color: var(--color-error);
+    background-color: #fff8f8;
+}
+
+.form-group input.is-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
+}
+
+/* PALETA DE COLORES AGUACATE HASS */
+:root {
+    --color-primary: #1a3a28;    /* Verde Aguacate Muy Oscuro (Sidebar) */
+    --color-secondary: #2e7d32;  /* Verde Hoja (Hover/Botones) */
+    --color-accent: #78a309;     /* Verde Lima (Detalles) */
+    --color-background: #f4f7f4; /* Fondo Grisáceo Verdoso */
+    --color-text: #333333;
+    --color-white: #ffffff;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo del Sidebar */
+.sidebar {
+    background-color: var(--color-primary) !important;
+    min-height: 100vh;
+    box-shadow: 2px 0 10px var(--color-shadow);
+}
+
+.user-info-box {
+    background-color: #122b1d;
+    color: white;
+}
+
+.nav-link {
+    color: #d1e7dd !important;
+    transition: all 0.3s;
+    border-radius: 8px !important;
+    margin-bottom: 5px;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: var(--color-secondary) !important;
+    color: white !important;
+}
+
+.menu-divider {
+    color: #5c8d70;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- ESTILO PARA CAJAS DE TEXTO (Inputs) --- */
+input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #e0e6e0;
+    border-radius: 8px;
+    background-color: #fafdfa;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+}
+
+/* --- ESTILO PARA TABLAS --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.data-table thead {
+    background-color: var(--color-secondary);
+    color: white;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f1f8f1;
+}
+
+/* --- ESTILOS DEL DASHBOARD --- */
+
+.welcome-hero {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(26, 58, 40, 0.2);
+}
+
+.welcome-text h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.text-accent { color: var(--color-accent); }
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.dash-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.dash-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 20px var(--color-shadow);
+    border-color: var(--color-secondary);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+}
+
+/* Colores de iconos con transparencia */
+.color-1 { background: rgba(120, 163, 9, 0.1); color: var(--color-accent); }
+.color-2 { background: rgba(46, 125, 50, 0.1); color: var(--color-secondary); }
+.color-3 { background: rgba(26, 58, 40, 0.1); color: var(--color-primary); }
+
+.dash-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.dash-card p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.dash-card.highlight {
+    background-color: #f9fff9;
+    border: 2px dashed var(--color-accent);
+}
+/* --- ESTILOS PARA BADGES DE RESULTADOS --- */
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 20px; /* Estilo píldora más moderno */
+    text-transform: uppercase;
+    color: white;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* Niveles de Suficiencia */
+.bg-bajo { background-color: var(--color-error); }     /* Rojo */
+.bg-normal { background-color: var(--color-success); } /* Verde */
+.bg-alto { background-color: #f39c12; }                /* Naranja/Amarillo */
+
+/* Necesidad de Aplicación */
+.bg-aplicar {
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-accent);
+}
+.bg-no-aplicar {
+    background-color: #95a5a6;
+}
+
+/* Estado Vacío */
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    background: #fdfdfd;
+    border: 2px dashed #ddd;
+    border-radius: 12px;
+    color: #888;
+}
+.empty-state i {
+    font-size: 3rem;
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+    display: block;
+}
+/* ================================================================
+   TARJETAS PREMIUM AVO-KBI (DETALLADAS Y ANIMADAS)
+   ================================================================ */
+
+/* Contenedor Principal (Grid Optimizado) */
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+    justify-content: center;
+}
+
+/* La Tarjeta Maestra */
+.card-pricing {
+    background: var(--color-white);
+    border-radius: 15px;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animación elástica */
+    box-shadow: 0 5px 15px var(--color-shadow);
+}
+
+/* Efecto Hover Potenciado */
+.card-pricing:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    border-color: var(--color-secondary);
+}
+
+/* Encabezado Sólido */
+.header-box h3 {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 20px;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Sección de Icono y Subtítulo */
+.price-section {
+    padding: 25px 0 15px;
+    background-color: #fafdfa;
+    text-align: center;
+    border-bottom: 1px solid #f0f4f0;
+}
+
+.price-section i {
+    font-size: 3.5rem;
+    color: var(--color-secondary);
+    transition: transform 0.3s ease;
+}
+
+.card-pricing:hover .price-section i {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.subtitle {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin-top: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Lista de Atributos/Datos */
+.features-list {
+    list-style: none;
+    padding: 20px 25px;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.features-list li {
+    padding: 12px 0;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f8faf8;
+}
+
+.features-list li:last-child {
+    border-bottom: none;
+}
+
+.features-list i {
+    color: var(--color-accent); /* Verde Lima */
+    width: 20px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.features-list strong {
+    color: var(--color-primary);
+}
+
+/* Sección de Acciones (Botones) */
+.actions-section {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #fafdfa;
+    border-top: 1px solid #f0f4f0;
+}
+
+/* Estilo de Botones Unificado */
+.btn-pricing {
+    display: block;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-solid {
+    background: var(--color-secondary);
+    color: var(--color-white);
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.btn-pricing:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.btn-solid:hover {
+    box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+}
+
+/* Botón de eliminar discreto pero claro */
+.btn-delete-link {
+    background: transparent;
+    color: #e74c3c;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    opacity: 0.8;
+}
+
+.btn-delete-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
