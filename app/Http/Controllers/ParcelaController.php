@@ -73,10 +73,12 @@ class ParcelaController extends Controller
 
     public function destroy($id)
     {
-        $parcela = Plot::findOrFail($id);
+        // Asegúrate de usar el nombre exacto del modelo (Plot o Parcela)
+        $parcela = \App\Models\Plot::findOrFail($id);
+
         $parcela->delete();
 
         return redirect()->route('parcelas.index')
-            ->with('success', 'Huerto eliminado.');
+            ->with('success', 'Parcela eliminada correctamente');
     }
 }

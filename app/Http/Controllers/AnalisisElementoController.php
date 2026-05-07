@@ -12,8 +12,8 @@ class AnalisisElementoController extends Controller
      */
     public function index()
     {
-        // Cargamos la relación anidada para mostrar qué nutriente se analizó
-        $analisis = ElementAnalysis::with(['plotElement.element', 'plotElement.plot'])->get();
+        // Usamos with() para traer los datos y evitar consultas extra (Eager Loading)
+        $analisis = ElementAnalysis::with(['plotElement.element'])->get();
 
         return view('analisis_elementos.index', compact('analisis'));
     }

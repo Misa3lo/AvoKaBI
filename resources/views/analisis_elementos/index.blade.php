@@ -5,94 +5,71 @@
 @section('content')
 
     <div class="action-bar d-flex justify-content-between align-items-center mb-4">
-        <p class="text-muted m-0">Consulta del diagnóstico mineral basado en valores de laboratorio.</p>
+        <div>
+            <h1 class="text-primary mb-0"><i class="fas fa-microscope"></i> Diagnóstico Nutricional</h1>
+            <p class="text-muted m-0">Interpretación de valores minerales mediante el Índice de Kenworthy.</p>
+        </div>
         <div class="d-flex gap-2">
-            <a href="{{ route('muestreos.index') }}" class="btn btn-secondary">
+            <a href="{{ route('muestreos.index') }}" class="btn-pricing btn-outline" style="text-decoration: none; padding: 10px 20px;">
                 <i class="fas fa-flask"></i> Ver Muestras
             </a>
         </div>
     </div>
 
     @if ($analisis->isEmpty())
-        <div class="empty-state text-center">
-            <i class="fas fa-microscope fa-3x mb-3 text-muted"></i>
-            <h3>No hay análisis registrados</h3>
-            <p>Los resultados aparecerán aquí una vez que se procesen los datos de laboratorio.</p>
+        <div class="empty-state">
+            <i class="fas fa-chart-line fa-3x mb-3 text-muted"></i>
+            <h3>No hay análisis procesados</h3>
+            <p>Los resultados aparecerán aquí una vez que se capturen las muestras y se procese el cálculo.</p>
         </div>
     @else
         <div class="table-responsive">
-            <table class="data-table table table-hover">
-                <thead>
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
                 <tr>
-                    <th style="width: 80px;">ID</th>
-                    <th><i class="fas fa-leaf text-success"></i> Muestra / Elemento</th>
-                    <th class="text-center">Índice Kenworthy</th>
-                    <th class="text-center">Estado Nutricional</th>
-                    <th class="text-center">Recomendación</th>
+                    <th>ID</th>
+                    <th>🌱 Elemento Diagnosticado</th>
+                    <th>% Índice</th>
+                    <th>🌡️ Estado Nutricional</th>
+                    <th>📋 Recomendación</th>
                 </tr>
                 </thead>
                 <tbody>
-                @foreach ($analisis as $item)
+                @foreach($analisis as $item)
                     <tr>
-                        {{-- 1. ID --}}
-                        <td><span class="badge bg-light text-dark border">#{{ $item->Id }}</span></td>
-
-                        {{-- 2. Elemento --}}
+                        <td><strong>#{{ $item->id }}</strong></td>
                         <td>
-                            @if($item->plotElement && $item->plotElement->element)
-                                <strong>{{ $item->plotElement->element->Name }}</strong><br>
-                                <small class="text-muted">ID Muestra: {{ $item->Plot_element_id }}</small>
+                            {{-- Accedemos a la relación anidada: Analisis -> Muestra -> Elemento --}}
+                            <strong>{{ $item->plotElement?->element?->Name ?? 'N/A' }}</strong>
+                            <br><small class="text-muted">Muestra ID: {{ $item->plot_element_id }}</small>
+                        </td>
+                        <td class="h5">{{ number_format($item->ind_kenworthy, 2) }}</td>
+                        <td>
+                            @if($item->sufficiency_level == 'bajo')
+                                <span class="badge bg-danger">BAJO</span>
+                            @elseif($item->sufficiency_level == 'normal')
+                                <span class="badge bg-success">NORMAL</span>
                             @else
-                                <span class="text-muted">N/A</span>
+                                <span class="badge bg-warning text-dark">ALTO</span>
                             @endif
                         </td>
-
-                        {{-- 3. Valor del Índice --}}
-                        <td class="fw-bold text-center" style="font-size: 1.1em;">
-                            {{ number_format($item->ind_kenworthy, 2) }}
-                        </td>
-
-                        {{-- 4. Nivel de Suficiencia --}}
-                        <td class="text-center">
-                            @php
-                                // 1. Obtenemos el valor de la base de datos (asegúrate que la columna es nivel_suficiencia)
-                                $valorSuficiencia = $item->nivel_suficiencia ?? 'SIN DATO';
-                                $nivel = strtolower($valorSuficiencia);
-
-                                $badgeClass = 'bg-secondary'; // Color gris por defecto si no coincide nada
-
-                                // 2. Lógica de colores basada en las palabras clave de tu SQL
-                                if (str_contains($nivel, 'bajo') || str_contains($nivel, 'deficiente')) {
-                                    $badgeClass = 'bg-danger'; // Rojo
-                                } elseif (str_contains($nivel, 'normal') || str_contains($nivel, 'suficiente') || str_contains($nivel, 'optimo')) {
-                                    $badgeClass = 'bg-success'; // Verde
-                                } elseif (str_contains($nivel, 'alto') || str_contains($nivel, 'exceso')) {
-                                    $badgeClass = 'bg-warning text-dark'; // Amarillo/Naranja
-                                }
-                            @endphp
-
-                            {{-- 3. Imprimimos el badge con el texto en mayúsculas --}}
-                            <span class="badge {{ $badgeClass }}" style="padding: 8px 12px; min-width: 110px; display: inline-block;">
-        {{ strtoupper($valorSuficiencia) }}
-    </span>
-                        </td>
-
-                        {{-- 5. Recomendación --}}
-                        <td class="text-center">
-                            @if(str_contains(strtolower($item->necesidad_aplicacion), 'aplicar'))
-                                <span class="text-danger fw-bold">
-                                    <i class="fas fa-exclamation-triangle"></i> REQUIERE APLICACIÓN
-                                </span>
+                        <td>
+                            @if($item->application_need == 'aplicar')
+                                <span class="text-danger"><i class="fas fa-exclamation-triangle"></i> Requiere atención inmediata</span>
                             @else
-                                <span class="text-success">
-                                    <i class="fas fa-check-circle"></i> SIN ACCIÓN
-                                </span>
+                                <span class="text-success"><i class="fas fa-check-circle"></i> Nutriente balanceado</span>
                             @endif
                         </td>
                     </tr>
                 @endforeach
                 </tbody>
             </table>
+        </div>
+
+        <div class="mt-4 p-3 rounded" style="background: var(--color-white); border: 1px solid var(--color-secondary); border-left: 5px solid var(--color-accent);">
+            <small class="text-muted">
+                <i class="fas fa-info-circle"></i> <strong>Nota:</strong> Los índices de Kenworthy cercanos a 100 indican un equilibrio nutricional óptimo respecto al estándar de referencia.
+            </small>
         </div>
     @endif
 

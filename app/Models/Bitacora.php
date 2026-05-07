@@ -19,8 +19,8 @@ class Bitacora extends Model
     ];
 
     // Relación para saber quién hizo el movimiento
-    public function usuario()
+    public function user()
     {
-        return $this->belongsTo(User::class, 'user_id', 'Id');
+        return $this->belongsTo(UserPlot::class, 'user_id', 'Id');
     }
 }

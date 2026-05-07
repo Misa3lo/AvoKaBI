@@ -35,14 +35,19 @@ class ParcelaElementoController extends Controller
 
     public function store(Request $request) {
         $request->validate([
-            'Plot_id' => 'required|exists:plots,Id',
-            'Element_id' => 'required|exists:elements,Id',
             'Review_id' => 'required|exists:plot_reviews,Id',
+            'Element_id' => 'required|exists:elements,Id',
             'Observed_value' => 'required|numeric',
         ]);
 
-        PlotElement::create($request->all());
-        return redirect()->route('muestreos.index')->with('success', 'Muestra guardada.');
+        // Buscamos la revisión para obtener automáticamente el Plot_id
+        $revision = \App\Models\PlotReview::findOrFail($request->Review_id);
+
+        $data = $request->all();
+        $data['Plot_id'] = $revision->Plot_id; // Sincronizamos con la parcela de la visita
+
+        \App\Models\PlotElement::create($data);
+        return redirect()->route('muestreos.index')->with('success', 'Muestra guardada correctamente.');
     }
 
     public function update(Request $request, $id) {
