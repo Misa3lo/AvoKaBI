@@ -37,27 +37,41 @@
                 <tbody>
                 @foreach($analisis as $item)
                     <tr>
-                        <td><strong>#{{ $item->id }}</strong></td>
+                        <td><strong>#{{ $item->Id }}</strong></td> {{-- Verifica si es Id o id --}}
                         <td>
-                            {{-- Accedemos a la relación anidada: Analisis -> Muestra -> Elemento --}}
                             <strong>{{ $item->plotElement?->element?->Name ?? 'N/A' }}</strong>
                             <br><small class="text-muted">Muestra ID: {{ $item->plot_element_id }}</small>
                         </td>
-                        <td class="h5">{{ number_format($item->ind_kenworthy, 2) }}</td>
+                        <td class="h5 {{ $item->ind_kenworthy < 83 ? 'text-danger' : ($item->ind_kenworthy > 117 ? 'text-warning' : 'text-success') }}">
+                            {{ number_format($item->ind_kenworthy, 2) }}%
+                        </td>
                         <td>
-                            @if($item->sufficiency_level == 'bajo')
-                                <span class="badge bg-danger">BAJO</span>
-                            @elseif($item->sufficiency_level == 'normal')
+                            {{-- Usamos strtolower para evitar problemas de mayúsculas/minúsculas en la BD --}}
+                            @php $estado = strtolower($item->sufficiency_level); @endphp
+
+                            @if($estado == 'deficiente' || $estado == 'bajo')
+                                <span class="badge bg-danger">BAJO / DEFICIENTE</span>
+                            @elseif($estado == 'normal')
                                 <span class="badge bg-success">NORMAL</span>
+                            @elseif($estado == 'alto' || $estado == 'excesivo')
+                                <span class="badge bg-warning text-dark">ALTO / EXCESIVO</span>
                             @else
-                                <span class="badge bg-warning text-dark">ALTO</span>
+                                <span class="badge bg-secondary">{{ strtoupper($item->sufficiency_level) }}</span>
                             @endif
                         </td>
                         <td>
-                            @if($item->application_need == 'aplicar')
-                                <span class="text-danger"><i class="fas fa-exclamation-triangle"></i> Requiere atención inmediata</span>
+                            @if($item->ind_kenworthy < 83)
+                                <span class="text-danger">
+                    <i class="fas fa-exclamation-triangle"></i> Requiere fertilización inmediata
+                </span>
+                            @elseif($item->ind_kenworthy > 117)
+                                <span class="text-warning font-weight-bold">
+                    <i class="fas fa-hand-paper"></i> Exceso detectado: Suspender aplicación
+                </span>
                             @else
-                                <span class="text-success"><i class="fas fa-check-circle"></i> Nutriente balanceado</span>
+                                <span class="text-success">
+                    <i class="fas fa-check-circle"></i> Nutriente balanceado
+                </span>
                             @endif
                         </td>
                     </tr>

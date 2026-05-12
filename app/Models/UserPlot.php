@@ -16,9 +16,9 @@ class UserPlot extends Authenticatable
 
     protected $fillable = [
         'Name',
-        'email',
+        'Phone',
         'password',
-        'role', // AGREGA ESTO
+        'role'
     ];
 
     // Esto le dice a Laravel que convierta estos campos en objetos Carbon

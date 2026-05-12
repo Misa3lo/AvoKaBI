@@ -19,10 +19,10 @@ class ParcelaController extends Controller
 
     public function create()
     {
-        $usuarios = UserPlot::all();
-        $localidades = Locality::all(); // <--- Obtén todas las localidades de la base de datos
+        $usuarios = UserPlot::orderBy('Name', 'asc')->get();
+        // Ordenamos las localidades por nombre de la A a la Z
+        $localidades = Locality::orderBy('Name', 'asc')->get();
 
-        // Pásalas a la vista usando compact
         return view('parcelas.create', compact('usuarios', 'localidades'));
     }
 

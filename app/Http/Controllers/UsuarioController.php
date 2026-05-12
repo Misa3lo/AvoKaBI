@@ -24,17 +24,19 @@ class UsuarioController extends Controller
     {
         $request->validate([
             'Name' => 'required|string|max:255',
-            'Phone' => 'required|string|max:15|unique:users_plot,Phone', // Referencia a tabla correcta
-            'Password' => 'required|min:4'
+            'Phone' => 'required|numeric|unique:users_plot,Phone', // Validación
+            'password' => 'required|min:6',
+            'role' => 'required|in:admin,cliente',
         ]);
 
         UserPlot::create([
             'Name' => $request->Name,
-            'Phone' => $request->Phone,
-            'Password' => Hash::make($request->Password), // Uso de Hash estándar
+            'Phone' => $request->Phone, // <--- ESTO ES LO QUE FALTABA
+            'password' => bcrypt($request->Password),
+            'role' => $request->role,
         ]);
 
-        return redirect()->route('usuarios.index')->with('success', 'Dueño registrado correctamente.');
+        return redirect()->route('usuarios.index')->with('success', 'Usuario creado correctamente');
     }
 
     public function edit($id)

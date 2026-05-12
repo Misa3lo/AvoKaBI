@@ -19,7 +19,7 @@
         @foreach($parcelas as $parcela)
             <div class="card-pricing enterprise">
                 <div class="header-box">
-                    <h3>{{ $parcela->dueño->Name ?? 'Huerto sin Nombre' }}</h3>
+                    <h3>{{ $parcela->userPlot->Name ?? 'Huerto sin Nombre' }}</h3>
                 </div>
 
                 <div class="price-section">
@@ -29,16 +29,28 @@
 
                 <ul class="features-list">
                     <li>
-                        <i class="fas fa-id-card"></i>
-                        <strong>Dueño:</strong> {{ $parcela->dueño->Name ?? 'N/A' }}
+                        <i class="fas fa-id-card text-primary"></i>
+                        <strong>Dueño:</strong> {{ $parcela->userPlot->Name ?? 'N/A' }}
                     </li>
                     <li>
-                        <i class="fas fa-map-marked-alt"></i>
-                        <strong>Ubicación:</strong> {{ $parcela->localidad->Name ?? 'Localidad no registrada' }}
+                        <i class="fas fa-map-marker-alt text-danger"></i>
+                        <strong>Latitud:</strong> {{ $parcela->Latitude ?? 'Sin coordenadas' }}
                     </li>
                     <li>
-                        <i class="fas fa-calendar-alt"></i>
-                        <span>Alta: {{ $parcela->Created_at ? $parcela->Created_at->format('d/m/Y') : 'S/D' }}</span>
+                        <i class="fas fa-map-marker-alt text-danger"></i>
+                        <strong>Longitud:</strong> {{ $parcela->Longitude ?? 'Sin coordenadas' }}
+                    </li>
+                    <li>
+                        <i class="fas fa-tree text-success"></i>
+                        <strong>Árboles:</strong> {{ $parcela->Tree_count ?? '0' }} ejemplares
+                    </li>
+                    <li>
+                        <i class="fas fa-vector-square text-warning"></i>
+                        <strong>Extensión:</strong> {{ $parcela->Area_ha ?? '0' }} ha.
+                    </li>
+                    <li class="mt-2 pt-2 border-top">
+                        <i class="fas fa-calendar-alt opacity-50"></i>
+                        <small class="text-muted">Alta: {{ $parcela->Created_at ? $parcela->Created_at->format('d/m/Y') : 'S/D' }}</small>
                     </li>
                 </ul>
 

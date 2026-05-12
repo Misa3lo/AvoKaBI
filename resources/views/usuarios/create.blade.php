@@ -5,6 +5,15 @@
 @section('content')
 
     <div class="card-form">
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
         <form action="{{ route('usuarios.store') }}" method="POST">
             @csrf
 
@@ -15,18 +24,24 @@
                 @error('Name') <p class="error-message">{{ $message }}</p> @enderror
             </div>
 
-            <div class="form-group">
-                <label for="Phone"><i class="fas fa-phone"></i> Teléfono:</label>
-                {{-- name="Phone" en lugar de "telefono" --}}
-                <input type="text" id="Phone" name="Phone" value="{{ old('Phone') }}" required>
-                @error('Phone') <p class="error-message">{{ $message }}</p> @enderror
+            <div class="mb-3">
+                <label>Teléfono</label>
+                <input type="text" name="Phone" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Rol de Usuario</label>
+                <select name="role" class="form-select" required>
+                    <option value="cliente">Cliente</option>
+                    <option value="admin">Administrador</option>
+                </select>
             </div>
 
             <div class="form-group">
-                <label for="Password"><i class="fas fa-lock"></i> Contraseña:</label>
+                <label for="password"><i class="fas fa-lock"></i> Contraseña:</label>
                 {{-- name="Password" en lugar de "password" --}}
-                <input type="password" id="Password" name="Password" required>
-                @error('Password') <p class="error-message">{{ $message }}</p> @enderror
+                <input type="password" id="password" name="password" required>
+                @error('password') <p class="error-message">{{ $message }}</p> @enderror
             </div>
 
             <div class="form-actions">

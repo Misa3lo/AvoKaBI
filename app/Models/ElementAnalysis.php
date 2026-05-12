@@ -3,57 +3,88 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ElementAnalysis extends Model
 {
-    public static function calcularBIK($valorMuestra, $valorEstandar, $cv)
-    {
-        if ($valorEstandar <= 0 || $cv <= 0) return 0;
-
-        $p = ($valorMuestra / $valorEstandar) * 100;
-
-        if ($valorMuestra < $valorEstandar) {
-            $i = (100 - $p) * ($p / 100);
-            $bik = $p - ($i * (100 / $cv));
-        } else {
-            $i = ($p - 100) * ($p / 100);
-            $bik = $p + ($i * (100 / $cv));
-        }
-
-        return $bik;
-    }
-
-    // En App\Models\ElementAnalysis.php
-
-    public static function obtenerEstado($bik)
-    {
-        // Deben coincidir con tu ENUM: 'bajo', 'normal', 'alto'
-        if ($bik < 83) return 'bajo';
-        if ($bik < 117) return 'normal';
-        return 'alto';
-    }
-
-// Actualiza también la lógica de necesidad en el Observer
-// 'aplicar' o 'no aplicar'
-
-    // Nombre exacto de la tabla en el SQL
     protected $table = 'element_analysis';
+    protected $primaryKey = 'Id';
+    public $timestamps = false; // Ajusta según tu SQL
 
-    // Llave primaria según SQL
-    protected $primaryKey = 'id';
-
-    // Campos permitidos para asignación masiva
     protected $fillable = [
         'plot_element_id',
         'ind_kenworthy',
         'sufficiency_level',
-        'application_need',
+        'application_need'
     ];
 
+    // Relación con el muestreo (obligatoria para el cálculo)
+    public function plotElement()
+    {
+        return $this->belongsTo(PlotElement::class, 'plot_element_id', 'Id');
+    }
+
     /**
-     * Relación con el dato de origen (Muestreo/PlotElement)
+     * Esta es la función que el Observer está llamando y que causaba el error.
+     * Realiza el cálculo de Kenworthy automáticamente.
      */
-    public function plotElement() {
-        return $this->belongsTo(PlotElement::class, 'plot_element_id', 'Id');    }
+    protected static function booted()
+    {
+        // Antes de crear o actualizar, ejecutamos la lógica Kenworthy
+        static::creating(function ($analysis) {
+            $analysis->calcularBIK();
+        });
+
+        static::updating(function ($analysis) {
+            $analysis->calcularBIK();
+        });
+    }
+
+    public function calcularBIK()
+    {
+        $muestreo = $this->plotElement;
+        if (!$muestreo) return;
+
+        $referencia = \App\Models\ElementReference::where('Element_id', $muestreo->Element_id)->first();
+        if (!$referencia) return;
+
+        $O = $muestreo->Observed_value;
+        $R = $referencia->Reference_value;
+        $CV = abs($referencia->Variation_coefficient);
+
+        // Evitar división por cero
+        if ($R == 0 || $CV == 0) return;
+
+        $P = ($O / $R) * 100;
+
+        if ($O < $R) {
+            $indice = $P + ((100 - $P) * $CV / 100);
+        } else {
+            $indice = $P - (($P - 100) * $CV / 100);
+        }
+
+        $this->ind_kenworthy = round($indice, 2);
+
+        // Asignación de estados según rangos Kenworthy
+
+        // ... (tu lógica de cálculo anterior)
+
+        // 1. Determinar el Estado Nutricional (sufficiency_level)
+        if ($this->ind_kenworthy < 50) {
+            $this->sufficiency_level = 'Deficiente';
+            $this->application_need = 'aplicar';
+        } elseif ($this->ind_kenworthy < 83) {
+            $this->sufficiency_level = 'Bajo';
+            $this->application_need = 'aplicar';
+        } elseif ($this->ind_kenworthy <= 117) {
+            $this->sufficiency_level = 'Normal';
+            $this->application_need = 'no aplicar';
+        } elseif ($this->ind_kenworthy <= 150) {
+            $this->sufficiency_level = 'Alto';
+            $this->application_need = 'no aplicar';
+        } else {
+            $this->sufficiency_level = 'Excesivo';
+            $this->application_need = 'no aplicar';
+        }
+
+    }
 }

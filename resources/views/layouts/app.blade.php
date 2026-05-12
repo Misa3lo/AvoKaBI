@@ -48,17 +48,19 @@
                 <li class="menu-divider mt-4 mb-2">Gestión y Operación</li>
 
                 @if(auth()->user()->role === 'admin')
+
+                    <li>
+                        <a href="{{ route('usuarios.index') }}" class="nav-link {{ request()->is('usuarios*') ? 'active' : '' }}">
+                            <i class="fas fa-users me-2"></i> Gestión de Usuarios
+                        </a>
+                    </li>
                     <li>
                         <a href="{{ route('parcelas.index') }}" class="nav-link {{ request()->is('parcelas*') ? 'active' : '' }}">
                             <i class="fas fa-layer-group me-2"></i> Unidades de Producción
                         </a>
                     </li>
                     {{-- Gestión de Usuarios (Nueva para tu flujo de Admin) --}}
-                    <li>
-                        <a href="{{ route('usuarios.index') }}" class="nav-link {{ request()->is('usuarios*') ? 'active' : '' }}">
-                            <i class="fas fa-users me-2"></i> Gestión de Usuarios
-                        </a>
-                    </li>
+
                 @endif
 
                 {{-- Registro de Muestreos es para ambos --}}

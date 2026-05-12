@@ -35,22 +35,26 @@
             <div class="row">
                 <div class="col-md-6 form-group">
                     <label for="Latitude">Latitud:</label>
-                    <input type="number" step="any" name="Latitude" id="Latitude" value="{{ old('Latitude') }}" required>
+                    <input type="number" step="any" name="Latitude" id="Latitude"
+                           placeholder="Ej: 19.4326" value="{{ old('Latitude') }}" required>
                 </div>
                 <div class="col-md-6 form-group">
                     <label for="Longitude">Longitud:</label>
-                    <input type="number" step="any" name="Longitude" id="Longitude" value="{{ old('Longitude') }}" required>
+                    <input type="number" step="any" name="Longitude" id="Longitude"
+                           placeholder="Ej: -99.1332" value="{{ old('Longitude') }}" required>
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="Area_ha">Extensión (Hectáreas):</label>
-                <input type="number" step="0.01" name="Area_ha" id="Area_ha" value="{{ old('Area_ha') }}" required>
+                <input type="number" step="0.01" name="Area_ha" id="Area_ha"
+                       placeholder="Ej: 2.5" value="{{ old('Area_ha') }}" required>
             </div>
 
             <div class="form-group">
                 <label for="Tree_count">Número de Árboles:</label>
-                <input type="number" name="Tree_count" id="Tree_count" value="{{ old('Tree_count') }}" required>
+                <input type="number" name="Tree_count" id="Tree_count"
+                       placeholder="Ej: 450" value="{{ old('Tree_count') }}" required>
             </div>
 
             <div class="form-actions">
