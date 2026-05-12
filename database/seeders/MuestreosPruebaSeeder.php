@@ -21,5 +21,5 @@ class MuestreosPruebaSeeder extends Seeder
                 'Observed_value' => rand(1, 4) + (rand(0, 99) / 100),
             ]);
         }
-    }ph
+    }
 }
