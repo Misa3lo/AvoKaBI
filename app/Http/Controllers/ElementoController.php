@@ -48,21 +48,22 @@ class ElementoController extends Controller
     {
         $elemento = Element::findOrFail($id);
 
-        // 1. Validar (buena práctica para evitar errores de nulos)
+        // Validación
         $request->validate([
+            'Name' => 'required|string',
             'Reference_value' => 'required|numeric',
             'Variation_coefficient' => 'required|numeric',
         ]);
 
-        // 2. Actualizar datos básicos
+        // Actualizar datos del elemento
         $elemento->update($request->only(['Name', 'Symbol', 'Unit']));
 
-        // 3. Actualizar Referencia
+        // Actualizar o crear la referencia (usando el nombre de columna de tu SQL)
         $elemento->references()->updateOrCreate(
             ['Element_id' => $elemento->Id],
             [
                 'Reference_value' => $request->Reference_value,
-                'Variation_coefficient' => $request->Variation_coefficient // <--- Verifica que en la BD se llame así
+                'Variation_coefficient' => $request->Variation_coefficient
             ]
         );
 
@@ -79,9 +80,16 @@ class ElementoController extends Controller
 
     public function destroy($id)
     {
-        $elemento = Element::findOrFail($id);
+        $elemento = \App\Models\Element::findOrFail($id);
+
+        // 1. Eliminamos las referencias asociadas primero
+        $elemento->references()->delete();
+
+        // 2. Ahora que no hay dependencias, podemos eliminar el elemento
         $elemento->delete();
-        return redirect()->route('elementos.index')->with('success', 'Nutriente eliminado correctamente.');
+
+        return redirect()->route('elementos.index')
+            ->with('success', 'Nutriente y sus referencias eliminados correctamente.');
     }
 
     public function referencia() {

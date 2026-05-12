@@ -6,13 +6,14 @@ use Illuminate\Http\Request;
 use App\Models\Plot;
 use App\Models\UserPlot;
 use App\Models\Locality; // <--- Importa el modelo aquí
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ParcelaController extends Controller
 {
     public function index()
     {
         // Usamos Eager Loading para traer los nombres de una vez
-        $parcelas = Plot::with(['dueño', 'localidad'])->get();
+        $parcelas = Plot::with(['userPlot', 'locality'])->get();
         return view('parcelas.index', compact('parcelas'));
     }
 
@@ -73,12 +74,20 @@ class ParcelaController extends Controller
 
     public function destroy($id)
     {
-        // Asegúrate de usar el nombre exacto del modelo (Plot o Parcela)
+        // 1. Buscamos la parcela
         $parcela = \App\Models\Plot::findOrFail($id);
 
+        // 2. Eliminamos las revisiones (muestreos) asociadas
+        // Esto disparará el borrado de los registros que dependen de Plot_id
+        $parcela->reviews()->delete();
+
+        // 3. Si tienes mediciones directas (plot_elements), también bórralas:
+        // $parcela->elements()->delete();
+
+        // 4. Finalmente borramos la parcela
         $parcela->delete();
 
         return redirect()->route('parcelas.index')
-            ->with('success', 'Parcela eliminada correctamente');
+            ->with('success', 'Unidad de producción eliminada correctamente junto con sus registros.');
     }
 }

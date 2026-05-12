@@ -5,10 +5,11 @@
 @section('content')
 
     <div class="card-form">
-        <form action="{{ isset($elemento) ? route('elementos.update', $elemento->Id) : route('elementos.store') }}" method="POST">
+        <form action="{{ $elemento->exists ? route('elementos.update', $elemento->Id) : route('elementos.store') }}" method="POST">
             @csrf
-            @if(isset($elemento)) @method('PUT') @endif
-
+            @if($elemento->exists)
+                @method('PUT')
+            @endif
             <div class="card-pricing enterprise" style="width: 100%; max-width: 600px; margin: 0 auto; text-align: left;">
                 <div class="header-box">
                     <h3>{{ isset($elemento) ? 'Editar Nutriente' : 'Nuevo Nutriente' }}</h3>
@@ -45,14 +46,12 @@
                         <div class="col-md-6 form-group">
                             <label>Media (P)</label>
                             <input type="number" step="0.0001" name="Reference_value"
-                                   {{-- Si $elemento existe, saca el valor, si no, deja vacío --}}
-                                   value="{{ isset($elemento) ? $elemento->references->first()->Reference_value : '' }}" required>
+                                   value="{{ $elemento->references->first()?->Reference_value ?? '' }}" required>
                         </div>
                         <div class="col-md-6 form-group">
                             <label>Desviación (S)</label>
                             <input type="number" step="0.0001" name="Variation_coefficient"
-                                   {{-- Lo mismo para el coeficiente de variación --}}
-                                   value="{{ isset($elemento) ? $elemento->references->first()->Variation_coefficient : '' }}" required>
+                                   value="{{ $elemento->references->first()?->Variation_coefficient ?? '' }}" required>
                         </div>
                     </div>
                 </div>

@@ -20,11 +20,7 @@ class AuthController extends Controller
             'Password' => ['required'],
         ]);
 
-        // 2. Intento de autenticación
-        // Nota: Auth::attempt espera un array donde la clave de la contraseña sea 'password'
-        // internamente para compararla, pero gracias al método getAuthPassword() en el modelo,
-        // buscará en la columna correcta.
-        // Dentro de AuthController.php, en el método login:
+
         if (Auth::attempt(['Phone' => $credentials['Phone'], 'password' => $credentials['Password']])) {
             $request->session()->regenerate();
             return redirect()->intended(route('inicio'));

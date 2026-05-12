@@ -62,4 +62,21 @@ class ParcelaElementoController extends Controller
         $muestreo->update($request->all());
         return redirect()->route('muestreos.index')->with('success', 'Muestra actualizada.');
     }
+
+    public function destroy($id)
+    {
+        // Buscamos la muestra (PlotElement) por su ID
+        // Usamos 'Id' en mayúscula porque así está definido en tu SQL
+        $muestreo = \App\Models\PlotElement::findOrFail($id);
+
+        // Al eliminar la muestra, Laravel se encargará de borrarla.
+        // IMPORTANTE: Si tienes un análisis vinculado (Kenworthy),
+        // asegúrate de que en la base de datos la llave foránea sea 'ON DELETE CASCADE'
+        // o bórralo manualmente aquí antes de borrar el muestreo.
+
+        $muestreo->delete();
+
+        return redirect()->route('muestreos.index')
+            ->with('success', 'Muestra eliminada correctamente.');
+    }
 }

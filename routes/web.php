@@ -1,9 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController; // NUEVO: Controlador de Autenticación
-
-// Importación de todos los controladores creados (los de CRUD)
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\ElementoController;
 use App\Http\Controllers\ElementoReferenciaController;
@@ -17,46 +15,53 @@ use App\Http\Controllers\InicioController;
 
 /*
 |--------------------------------------------------------------------------
-| Rutas de Autenticación (Públicas)
+| Rutas Públicas
 |--------------------------------------------------------------------------
 */
-
-// Muestra el formulario de login. Usamos ->name('login') para que el middleware sepa dónde redirigir.
 Route::get('login', [AuthController::class, 'loginForm'])->name('login');
-// Procesa el intento de login
 Route::post('login', [AuthController::class, 'login']);
-// Cierra la sesión
 Route::post('logout', [AuthController::class, 'logout'])->name('logout');
-
 
 /*
 |--------------------------------------------------------------------------
-| Rutas Protegidas (Requieren autenticación)
+| Rutas Protegidas (General para todos los usuarios logueados)
 |--------------------------------------------------------------------------
 */
-
-// Todas las rutas dentro de este grupo requieren que el usuario esté logeado
 Route::middleware('auth')->group(function () {
 
-    // Ruta de inicio (Dashboard)
+    // El Dashboard es común para ambos
+// Cambia 'inicio' por 'dashboard'
     Route::get('/', [InicioController::class, 'index'])->name('inicio');
-
-    // Rutas de Recursos (CRUD)
-    Route::resource('usuarios', UsuarioController::class);
+    /* ZONA DE GESTIÓN (Acceso para Clientes y Admins)
+       Aquí van las tablas que mencionaste: Nutrientes, Muestreos, Análisis y Recomendaciones
+    */
     Route::resource('elementos', ElementoController::class);
     Route::resource('referencias', ElementoReferenciaController::class)->parameters(['referencias' => 'elementoReferencia']);
-    Route::resource('parcelas', ParcelaController::class);
-    Route::resource('revisiones', RevisionParcelaController::class);
     Route::resource('muestreos', ParcelaElementoController::class);
 
-    // --- AQUÍ AGREGA LA BITÁCORA ---
-    // Usamos .only(['index']) porque normalmente la bitácora es solo para consulta (lectura)
-    Route::resource('bitacora', BitacoraController::class)->only(['index']);
-
-    // Rutas de Resultados (Solo Index)
     Route::resource('analisis', AnalisisElementoController::class)
         ->parameters(['analisis' => 'id'])
         ->only(['index', 'show', 'destroy']);
 
     Route::resource('recomendaciones', RecomendacionAplicacionController::class)->only(['index']);
+
+
+    /*
+       ZONA ADMINISTRATIVA (Solo acceso para el Administrador)
+       Si un "Cliente" intenta entrar aquí, el Middleware 'admin' lo rebotará.
+    */
+    Route::middleware('admin')->group(function () {
+
+        // Gestión de Usuarios
+        Route::resource('usuarios', UsuarioController::class);
+
+        // Unidades de Producción
+        Route::resource('parcelas', ParcelaController::class);
+        Route::resource('revisiones', RevisionParcelaController::class);
+
+        // Bitácora del sistema
+        Route::resource('bitacora', BitacoraController::class)->only(['index']);
+
+    });
+
 });

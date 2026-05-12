@@ -12,10 +12,13 @@ class UserPlot extends Authenticatable
     protected $table = 'users_plot';
     protected $primaryKey = 'Id';
 
+    // app/Models/User.php
+
     protected $fillable = [
         'Name',
-        'Phone',
-        'Password',
+        'email',
+        'password',
+        'role', // AGREGA ESTO
     ];
 
     // Esto le dice a Laravel que convierta estos campos en objetos Carbon

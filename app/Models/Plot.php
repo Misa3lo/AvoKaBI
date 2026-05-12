@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany; // Importante agregar esta línea
 
 class Plot extends Model
 {
     protected $table = 'plots';
-    protected $primaryKey = 'Id'; // La 'I' es mayúscula según tu SQL
+    protected $primaryKey = 'Id';
 
     protected $fillable = [
         'User_plot_id',
@@ -19,33 +20,38 @@ class Plot extends Model
         'Tree_count',
     ];
 
-    // Relación con el Dueño (Productor)
+    // --- RELACIONES HACIA ARRIBA (Pertenencia) ---
+
     public function userPlot(): BelongsTo
     {
         return $this->belongsTo(UserPlot::class, 'User_plot_id', 'Id');
     }
 
-    // Relación con la Localidad (si existe el modelo)
     public function locality(): BelongsTo
     {
         return $this->belongsTo(Locality::class, 'Locality_id', 'Id');
     }
 
-    public function dueño(): BelongsTo
+    // --- RELACIONES HACIA ABAJO (Dependencias) ---
+
+    // Esta es la que te pide el controlador para el borrado
+    public function reviews(): HasMany
     {
-        // Asegúrate de que el modelo se llame UserPlot
-        return $this->belongsTo(UserPlot::class, 'User_plot_id', 'Id');
+        return $this->hasMany(PlotReview::class, 'Plot_id', 'Id');
     }
 
-// Relación con Localidad (para la ubicación)
-    public function localidad(): BelongsTo
+    // También es bueno tener esta si borrarás muestras directamente
+    public function plotElements(): HasMany
     {
-        return $this->belongsTo(Locality::class, 'Locality_id', 'Id');
+        return $this->hasMany(PlotElement::class, 'Plot_id', 'Id');
     }
-    // En app/Models/Plot.php
 
     protected $casts = [
         'Created_at' => 'datetime',
         'Updated_at' => 'datetime',
     ];
+
+    // Laravel buscará estas columnas para los timestamps
+    const CREATED_AT = 'Created_at';
+    const UPDATED_AT = 'Updated_at';
 }

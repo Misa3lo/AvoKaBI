@@ -29,6 +29,7 @@
             </div>
 
             <ul class="nav nav-pills flex-column mb-auto p-3">
+                {{-- ACCESO GENERAL --}}
                 <li class="nav-item">
                     <a href="{{ route('inicio') }}" class="nav-link {{ request()->routeIs('inicio') ? 'active' : '' }}">
                         <i class="fas fa-home me-2"></i> Inicio
@@ -36,31 +37,59 @@
                 </li>
 
                 <li class="menu-divider mt-4 mb-2">Datos Base</li>
-                <li><a href="{{ route('elementos.index') }}" class="nav-link {{ request()->is('elementos*') ? 'active' : '' }}"><i class="fas fa-flask me-2"></i> Nutrientes</a></li>
-
-                <li class="menu-divider mt-4 mb-2">Gestión y Operación</li>
+                {{-- Nutrientes es para ambos --}}
                 <li>
-                    <a href="{{ route('parcelas.index') }}" class="nav-link {{ request()->is('parcelas*') ? 'active' : '' }}">
-                        <i class="fas fa-layer-group me-2"></i> Unidades de Producción
+                    <a href="{{ route('elementos.index') }}" class="nav-link {{ request()->is('elementos*') ? 'active' : '' }}">
+                        <i class="fas fa-flask me-2"></i> Nutrientes
                     </a>
                 </li>
 
-                {{-- MÓDULO UNIFICADO --}}
+                {{-- GESTIÓN (Solo Admin ve Unidades de Producción) --}}
+                <li class="menu-divider mt-4 mb-2">Gestión y Operación</li>
+
+                @if(auth()->user()->role === 'admin')
+                    <li>
+                        <a href="{{ route('parcelas.index') }}" class="nav-link {{ request()->is('parcelas*') ? 'active' : '' }}">
+                            <i class="fas fa-layer-group me-2"></i> Unidades de Producción
+                        </a>
+                    </li>
+                    {{-- Gestión de Usuarios (Nueva para tu flujo de Admin) --}}
+                    <li>
+                        <a href="{{ route('usuarios.index') }}" class="nav-link {{ request()->is('usuarios*') ? 'active' : '' }}">
+                            <i class="fas fa-users me-2"></i> Gestión de Usuarios
+                        </a>
+                    </li>
+                @endif
+
+                {{-- Registro de Muestreos es para ambos --}}
                 <li>
                     <a href="{{ route('muestreos.index') }}" class="nav-link {{ request()->is('muestreos*') ? 'active' : '' }}">
                         <i class="fas fa-vial me-2"></i> Registro de Muestreos
                     </a>
                 </li>
 
+                {{-- RESULTADOS (Para ambos) --}}
                 <li class="menu-divider mt-4 mb-2">Resultados</li>
-                <li><a href="{{ route('analisis.index') }}" class="nav-link {{ request()->is('analisis*') ? 'active' : '' }}"><i class="fas fa-chart-line me-2"></i> Análisis Kenworthy</a></li>
-                <li><a href="{{ route('recomendaciones.index') }}" class="nav-link {{ request()->is('recomendaciones*') ? 'active' : '' }}"><i class="fas fa-lightbulb me-2"></i> Recomendaciones</a></li>
-                <li class="menu-divider mt-4 mb-2">Bitácoras</li>
                 <li>
-                    <a href="{{ route('bitacora.index') }}" class="nav-link text-white {{ request()->is('bitacora*') ? 'active' : '' }}">
-                        <i class="fas fa-history me-2 text-info"></i> Unidades de Producción
+                    <a href="{{ route('analisis.index') }}" class="nav-link {{ request()->is('analisis*') ? 'active' : '' }}">
+                        <i class="fas fa-chart-line me-2"></i> Análisis Kenworthy
                     </a>
                 </li>
+                <li>
+                    <a href="{{ route('recomendaciones.index') }}" class="nav-link {{ request()->is('recomendaciones*') ? 'active' : '' }}">
+                        <i class="fas fa-lightbulb me-2"></i> Recomendaciones
+                    </a>
+                </li>
+
+                {{-- BITÁCORAS (Solo para Admin) --}}
+                @if(auth()->user()->role === 'admin')
+                    <li class="menu-divider mt-4 mb-2">Bitácoras</li>
+                    <li>
+                        <a href="{{ route('bitacora.index') }}" class="nav-link text-white {{ request()->is('bitacora*') ? 'active' : '' }}">
+                            <i class="fas fa-history me-2 text-info"></i> Bitácora del Sistema
+                        </a>
+                    </li>
+                @endif
             </ul>
         </nav>
 
