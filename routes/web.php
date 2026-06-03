@@ -35,6 +35,7 @@ Route::middleware('auth')->group(function () {
     /* ZONA DE GESTIÓN (Acceso para Clientes y Admins)
        Aquí van las tablas que mencionaste: Nutrientes, Muestreos, Análisis y Recomendaciones
     */
+    Route::resource('parcelas', ParcelaController::class);
     Route::resource('elementos', ElementoController::class);
     Route::resource('referencias', ElementoReferenciaController::class)->parameters(['referencias' => 'elementoReferencia']);
     Route::resource('muestreos', ParcelaElementoController::class);
@@ -46,7 +47,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('recomendaciones', RecomendacionAplicacionController::class)->only(['index']);
 
 
-    /*
+    /*p
        ZONA ADMINISTRATIVA (Solo acceso para el Administrador)
        Si un "Cliente" intenta entrar aquí, el Middleware 'admin' lo rebotará.
     */
@@ -56,7 +57,6 @@ Route::middleware('auth')->group(function () {
         Route::resource('usuarios', UsuarioController::class);
 
         // Unidades de Producción
-        Route::resource('parcelas', ParcelaController::class);
         Route::resource('revisiones', RevisionParcelaController::class);
 
         // Bitácora del sistema
